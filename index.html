@@ -1,0 +1,556 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cotizador Entorno Industrial - DPL</title>
+    <script src="https://unpkg.com/react@18/umd/react.production.min.js"></script>
+    <script src="https://unpkg.com/react-dom@18/umd/react-dom.production.min.js"></script>
+    <script src="https://unpkg.com/@babel/standalone/babel.min.js"></script>
+    <link rel="manifest" href="manifest.json">
+    <meta name="theme-color" content="#004A99"
+    
+    <style>
+        /* ESTILOS GLOBALES - ESTILO INDUSTRIAL/TÉCNICO */
+        :root {
+            --primary-blue: #004A99; /* Azul Corporativo */
+            --light-blue: #F0F7FF;
+            --border-color: #DDDDDD;
+            --text-main: #333333;
+            --text-muted: #888888;
+            --red-alert: #D00000;
+        }
+
+        body {
+            font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif;
+            background-color: #FFFFFF;
+            color: var(--text-main);
+            margin: 0;
+            padding: 0;
+            font-size: 14px;
+            <script>
+            if ('serviceworker' in navigator) {
+        }
+            </script>
+        }
+
+        h1, h2, h3, h4 { margin: 0; font-weight: 700; }
+        
+        /* Layout Principal */
+        .app-container {
+            max-width: 1100px;
+            margin: 0 auto;
+            padding: 20px;
+            display: grid;
+            grid-template-columns: 1fr 320px;
+            gap: 20px;
+        }
+
+        /* Cabecera Técnica */
+        .header {
+            grid-column: 1 / -1;
+            border-bottom: 3px solid var(--primary-blue);
+            padding-bottom: 15px;
+            margin-bottom: 10px;
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-end;
+        }
+
+        .logo-area h1 {
+            color: var(--primary-blue);
+            font-size: 28px;
+            text-transform: uppercase;
+            letter-spacing: -1px;
+        }
+
+        .logo-area p {
+            margin: 3px 0 0 0;
+            font-size: 10px;
+            color: var(--text-muted);
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .header-meta {
+            text-align: right;
+            font-size: 11px;
+            color: var(--text-muted);
+            font-weight: bold;
+        }
+
+        /* Paneles Principales */
+        .main-content {
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+        }
+
+        .config-section {
+            border: 1px solid var(--border-color);
+            background: #FFFFFF;
+        }
+
+        .section-header {
+            background-color: var(--primary-blue);
+            color: #FFFFFF;
+            padding: 8px 15px;
+            font-size: 11px;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            font-weight: bold;
+        }
+
+        .section-body { padding: 15px; }
+
+        /* Inputs y Formus */
+        .form-grid-2 {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 15px;
+        }
+
+        .input-group { margin-bottom: 10px; }
+        .input-label {
+            font-size: 9px;
+            font-weight: bold;
+            color: var(--text-muted);
+            text-transform: uppercase;
+            margin-bottom: 3px;
+            display: block;
+        }
+
+        input[type="text"], input[type="number"], select {
+            width: 100%;
+            padding: 10px;
+            border: 1px solid var(--border-color);
+            border-radius: 0; /* Cuadrado */
+            background-color: var(--light-blue);
+            font-size: 13px;
+            color: var(--primary-blue);
+            font-weight: bold;
+            box-sizing: border-box; /* Importante para el padding */
+        }
+
+        input:focus, select:focus {
+            outline: 1px solid var(--primary-blue);
+            background-color: #FFFFFF;
+        }
+
+        /* Selector de Vehículo Industrial */
+        .vehicle-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 10px;
+        }
+
+        .vehicle-btn {
+            background: #FFFFFF;
+            border: 1px solid var(--border-color);
+            padding: 15px 5px;
+            text-align: center;
+            cursor: pointer;
+            transition: all 0.1s;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+
+        .vehicle-btn:hover { border-color: var(--primary-blue); background-color: var(--light-blue); }
+
+        .vehicle-btn.active {
+            border: 2px solid var(--primary-blue);
+            background-color: var(--light-blue);
+            color: var(--primary-blue);
+        }
+
+        .vehicle-btn svg { width: 30px; h-eight: 30px; margin-bottom: 8px; fill: var(--text-muted); }
+        .vehicle-btn.active svg { fill: var(--primary-blue); }
+        .vehicle-btn span { font-size: 10px; font-weight: bold; text-transform: uppercase; }
+
+        /* Zona de Optimización - Detalle Técnico */
+        .riel-input-row {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 15px;
+            margin-bottom: 15px;
+        }
+
+        .big-input { font-size: 24px !important; padding: 5px 10px !important; }
+
+        .opt-details {
+            border: 1px dashed var(--primary-blue);
+            background-color: var(--light-blue);
+            padding: 15px;
+        }
+
+        .opt-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-bottom: 1px solid rgba(0,74,153,0.1);
+            padding-bottom: 8px;
+            margin-bottom: 10px;
+        }
+
+        .opt-title { font-size: 10px; font-weight: bold; color: var(--primary-blue); text-transform: uppercase; }
+        .opt-pn { font-size: 9px; font-family: monospace; background: var(--primary-blue); color: #fff; padding: 2px 5px; }
+
+        .opt-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 10px;
+            text-align: center;
+        }
+
+        .opt-stat-label { font-size: 8px; color: var(--text-muted); text-transform: uppercase; margin-bottom: 2px; }
+        .opt-stat-value { font-size: 16px; font-weight: 900; color: var(--primary-blue); }
+        .desperdicio-value { color: var(--red-alert); }
+
+        /* Panel de Precios - Sidebar Recto */
+        .sidebar-sticky {
+            position: sticky;
+            top: 20px;
+            height: fit-content;
+        }
+
+        .price-panel {
+            background-color: var(--primary-blue);
+            color: #FFFFFF;
+            padding: 25px;
+            border: 1px solid var(--primary-blue);
+        }
+
+        .price-panel h3 {
+            font-size: 14px;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            border-bottom: 1px solid rgba(255,255,255,0.2);
+            padding-bottom: 10px;
+            margin-bottom: 20px;
+        }
+
+        .price-row {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 10px;
+            font-size: 12px;
+            opacity: 0.8;
+        }
+
+        .price-row.total-feos {
+            margin-top: 15px;
+            padding-top: 10px;
+            border-top: 1px solid rgba(255,255,255,0.1);
+            font-weight: bold;
+            opacity: 1;
+        }
+
+        .public-price-box {
+            background-color: rgba(255,255,255,0.1);
+            border: 1px solid rgba(255,255,255,0.2);
+            padding: 20px;
+            margin-top: 25px;
+            text-align: center;
+        }
+
+        .public-label { font-size: 10px; font-weight: bold; text-transform: uppercase; color: #FFFFFF; margin-bottom: 5px; display: block; }
+        .public-amount { font-size: 48px; font-weight: 900; letter-spacing: -2px; line-height: 1; }
+        .public-currency { font-size: 12px; opacity: 0.7; margin-top: 5px; display: block; }
+
+        .print-btn {
+            width: 100%;
+            background-color: #FFFFFF;
+            color: var(--primary-blue);
+            border: none;
+            padding: 15px;
+            margin-top: 20px;
+            font-weight: bold;
+            text-transform: uppercase;
+            font-size: 12px;
+            cursor: pointer;
+            transition: background 0.1s;
+        }
+
+        .print-btn:hover { background-color: var(--light-blue); }
+
+        /* Notas Técnicas */
+        .tech-notes {
+            margin-top: 15px;
+            font-size: 10px;
+            color: var(--text-muted);
+            border: 1px solid var(--border-color);
+            padding: 10px;
+            background-color: #F9F9F9;
+        }
+
+        /* Impresión */
+        @media print {
+            .no-print { display: none !important; }
+            .app-container { grid-template-columns: 1fr; }
+            .sidebar-sticky { position: relative; top: 0; margin-top: 30px; }
+            .price-panel { background-color: #fff; color: #000; border: 1px solid #000; }
+            .price-panel h3, .price-row.total-feos { border-color: #ccc; }
+            .public-price-box { background-color: #eee; border: 1px solid #ccc; color: #000; }
+            .public-amount, .vehicle-btn.active { color: #000; }
+            .vehicle-btn.active { border-width: 1px; }
+            input, select { background-color: #fff !important; border: 1px solid #ccc !important; color: #000 !important; }
+            .opt-details { background-color: #f9f9f9; border-color: #ccc; color: #000; }
+            .opt-pn, .section-header { background: #333; color: #fff; }
+        }
+    </style>
+</head>
+<body>
+    <div id="root"></div>
+
+    <script type="text/babel">
+        const { useState, useMemo, useEffect } = React;
+
+        // DATOS MAESTROS (No cambian)
+        const CATALOGO = {
+            vehiculos: [
+                { id: 'remolque', nombre: 'Remolque', icon: 'M1 11v8h2v-8H1zm4 0v8h14v-8H5zm16 0v8h2v-8h-2zM5 13h14v4H5v-4z' },
+                { id: 'plataforma', nombre: 'Plataforma', icon: 'M1 15h22v2H1v-2zm2 2h2v2H3v-2zm16 0h2v2h-2v-2z' },
+                { id: 'tanque', nombre: 'Tanque', icon: 'M4 9c-1.1 0-2 .9-2 2v2c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2v-2c0-1.1-.9-2-2-2H4z' },
+                { id: 'tolva', nombre: 'Tolva', icon: 'M2 6l3 12h14l3-12H2zm5 10l-1.5-6h13l-1.5 6H7z' }
+            ],
+            supports: [
+                { id: '3110175GA', desc: "Soporte largo fijo", priceFEOS: 17.50, cat: ['remolque', 'plataforma'] },
+                { id: '3110180GA', desc: "Soporte abatible", priceFEOS: 31.50, cat: ['remolque', 'plataforma'] },
+                { id: 'K04597PR',  desc: "Kit soporte abatible tanque", priceFEOS: 97.41, cat: ['tanque', 'tolva'] },
+                { id: 'K04598PR',  desc: "Soporte fijo tanque/tolva", priceFEOS: 92.83, cat: ['tanque', 'tolva'] }
+            ],
+            rails: [
+                { id: '3120282-5',   len: 5.0, priceFEOS: 57.07 },
+                { id: '3120282-5.4', len: 5.4, priceFEOS: 61.63 },
+                { id: '3120282-6',   len: 6.0, priceFEOS: 68.48 },
+                { id: '3120282-6.3', len: 6.3, priceFEOS: 71.90 },
+                { id: '3120282-6.8', len: 6.8, priceFEOS: 77.61 }
+            ],
+            deflectores: [
+                { id: '3110476-A', desc: "Deflector Aluminio", priceFEOS: 9.95 },
+                { id: '3110399', desc: "Terminal Polietileno", priceFEOS: 3.02 }
+            ],
+            tornillo: { id: '1636733VI', desc: "Tornillo M8 VT", priceFEOS: 0.93 }
+        };
+
+        function App() {
+            // ESTADOS DE LA UI
+            const [vendedor, setVendedor] = useState("");
+            const [cliente, setCliente] = useState("");
+            const [vehiculo, setVehiculo] = useState(CATALOGO.vehiculos[0]);
+            const [soporteSel, setSoporteSel] = useState(null);
+            const [soporteCant, setSoporteCant] = useState(4);
+            const [rielLen, setRielLen] = useState(3.15);
+            const [rielCant, setRielCant] = useState(2);
+            const [deflectorSel, setDeflectorSel] = useState(CATALOGO.deflectores[0]);
+            const [deflectorCant, setDeflectorCant] = useState(2);
+            const [tornilloCant, setTornilloCant] = useState(16);
+
+            // LÓGICA 1: Filtro de Soportes por Vehículo
+            const soportesFiltrados = useMemo(() => CATALOGO.supports.filter(s => s.cat.includes(vehiculo.id)), [vehiculo]);
+            useEffect(() => { setSoporteSel(soportesFiltrados[0]); }, [soportesFiltrados]);
+
+            // LÓGICA 2: Optimización Técnica de Rieles
+            const calculoRiel = useMemo(() => {
+                let mejor = null;
+                let minDesp = Infinity;
+                if (rielLen <= 0) return null;
+
+                CATALOGO.rails.forEach(std => {
+                    const piezasPorRiel = Math.floor(std.len / rielLen);
+                    if (piezasPorRiel > 0) {
+                        const rielesNec = Math.ceil(rielCant / piezasPorRiel);
+                        const desperdicio = (rielesNec * std.len) - (rielCant * rielLen);
+                        if (desperdicio < minDesp) {
+                            minDesp = desperdicio;
+                            const precioProp = (std.priceFEOS / piezasPorRiel) * rielCant;
+                            mejor = { std, piezasPorRiel, rielesNec, desperdicio, precioProp };
+                        }
+                    }
+                });
+                return mejor;
+            }, [rielLen, rielCant]);
+
+            // LÓGICA 3: Cálculos Financieros (0.9 cascada)
+            const costoSoportes = (soporteSel?.priceFEOS || 0) * soporteCant;
+            const costoRieles = (calculoRiel?.precioProp || 0);
+            const costoDeflectores = (deflectorSel.priceFEOS * deflectorCant);
+            const costoTornillos = (CATALOGO.tornillo.priceFEOS * tornilloCant);
+
+            const totalFEOS = costoSoportes + costoRieles + costoDeflectores + costoTornillos;
+            const totalDist = totalFEOS / 0.9;
+            const totalPub = totalDist / 0.9;
+
+            return (
+                <div class="app-container">
+                    {/* CABECERA TÉCNICA */}
+                    <header class="header">
+                        <div class="logo-area">
+                            <h1>Entorno Industrial</h1>
+                            <p>ENGINEERING & TRANSPORT EQUIPMENT COMPONENTS</p>
+                        </div>
+                        <div class="header-meta no-print">
+                            ESPECIFICACIÓN TÉCNICA R73<br />
+                            REV. 2023 | {new Date().toLocaleDateString('es-MX')}
+                        </div>
+                    </header>
+
+                    {/* CONTENIDO PRINCIPAL */}
+                    <main class="main-content">
+                        {/* 1. DATOS */}
+                        <section class="config-section no-print">
+                            <div class="section-header">1. Identificación del Proyecto</div>
+                            <div class="section-body form-grid-2">
+                                <div class="input-group">
+                                    <label class="input-label">INGENIERO / VENDEDOR</label>
+                                    <input type="text" value={vendedor} onChange={e => setVendedor(e.target.value)} placeholder="Ej. Ing. J. Pérez" />
+                                </div>
+                                <div class="input-group">
+                                    <label class="input-label">CLIENTE O RAZÓN SOCIAL</label>
+                                    <input type="text" value={cliente} onChange={e => setCliente(e.target.value)} placeholder="Ej. Transportes Nacionales S.A." />
+                                </div>
+                            </div>
+                        </section>
+
+                        {/* 2. VEHÍCULO */}
+                        <section class="config-section">
+                            <div class="section-header">2. Configuración de la Unidad</div>
+                            <div class="section-body">
+                                <label class="input-label mb-2">SELECCIONE EL TIPO DE VEHÍCULO</label>
+                                <div class="vehicle-grid no-print">
+                                    {CATALOGO.vehiculos.map(v => (
+                                        <div key={v.id} onClick={() => setVehiculo(v)} class={`vehicle-btn ${vehiculo.id === v.id ? 'active' : ''}`}>
+                                            <svg viewBox="0 0 24 24"><path d={v.icon} /></svg>
+                                            <span>{v.nombre}</span>
+                                        </div>
+                                    ))}
+                                </div>
+                                <div class="only-print font-bold uppercase mt-1">Unidad: {vehiculo.nombre}</div>
+                            </div>
+                        </section>
+
+                        {/* 3. SOPORTES */}
+                        <section class="config-section">
+                            <div class="section-header">3. Soportes VT (Compatibilidad {vehiculo.nombre})</div>
+                            <div class="section-body form-grid-2">
+                                <div class="input-group">
+                                    <label class="input-label">TIPO DE SOPORTE</label>
+                                    <select value={soporteSel?.id} onChange={e => setSoporteSel(CATALOGO.supports.find(s => s.id === e.target.value))}>
+                                        {soportesFiltrados.map(s => <option key={s.id} value={s.id}>{s.desc} - {s.id}</option>)}
+                                    </select>
+                                </div>
+                                <div class="input-group no-print">
+                                    <label class="input-label">CANTIDAD (PZAS)</label>
+                                    <input type="number" value={soporteCant} onChange={e => setSoporteCant(parseInt(e.target.value) || 0)} />
+                                </div>
+                                <div class="only-print text-xs mt-1 col-span-2">PN: {soporteSel?.id} | Cant: {soporteCant} pzas</div>
+                            </div>
+                        </section>
+
+                        {/* 4. RIEL */}
+                        <section class="config-section">
+                            <div class="section-header">4. Optimización del Perfil Lateral (PN 3120282)</div>
+                            <div class="section-body">
+                                <div class="riel-input-row no-print">
+                                    <div class="input-group">
+                                        <label class="input-label">LONGITUD DE CORTE (m)</label>
+                                        <input type="number" step="0.01" value={rielLen} onChange={e => setRielLen(parseFloat(e.target.value) || 0)} class="big-input" />
+                                    </div>
+                                    <div class="input-group">
+                                        <label class="input-label">CANTIDAD DE TRAMOS</label>
+                                        <input type="number" value={rielCant} onChange={e => setRielCant(parseInt(e.target.value) || 0)} class="big-input" />
+                                    </div>
+                                </div>
+                                <div class="only-print text-xs mb-3">Requerimiento: {rielCant} tramos de {rielLen}m.</div>
+
+                                {calculoRiel && (
+                                    <div class="opt-details">
+                                        <div class="opt-header">
+                                            <div class="opt-title">Análisis Técnico de Material</div>
+                                            <div class="opt-pn">{calculoRiel.std.id}</div>
+                                        </div>
+                                        <div class="opt-grid">
+                                            <div>
+                                                <div class="opt-stat-label">Riel Base STD</div>
+                                                <div class="opt-stat-value">{calculoRiel.std.len} m</div>
+                                            </div>
+                                            <div>
+                                                <div class="opt-stat-label desperdicio-value">Desperdicio Total</div>
+                                                <div class="opt-stat-value desperdicio-value">{calculoRiel.desperdicio.toFixed(2)} m</div>
+                                            </div>
+                                            <div>
+                                                <div class="opt-stat-label">Rieles a Surtir</div>
+                                                <div class="opt-stat-value">{calculoRiel.rielesNec}</div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                )}
+                            </div>
+                        </section>
+
+                        {/* 5. EXTRAS */}
+                        <section class="config-section">
+                            <div class="section-header">5. Accesorios y Tornillería</div>
+                            <div class="section-body form-grid-2">
+                                <select onChange={e => setDeflectorSel(CATALOGO.deflectores.find(d => d.id === e.target.value))}>
+                                    {CATALOGO.deflectores.map(d => <option key={d.id} value={d.id}>{d.desc}</option>)}
+                                </select>
+                                <div class="input-group no-print">
+                                    <label class="input-label">CANTIDAD DEFLECTOR</label>
+                                    <input type="number" value={deflectorCant} onChange={e => setDeflectorCant(parseInt(e.target.value) || 0)} />
+                                </div>
+                                <div class="input-group col-span-2 flex items-center gap-3 no-print mt-1">
+                                    <label class="input-label m-0 flex-1">Tornillos M8 PN {CATALOGO.tornillo.id}</label>
+                                    <input type="number" value={tornilloCant} onChange={e => setTornilloCant(parseInt(e.target.value) || 0)} style={{width: '70px'}}/>
+                                </div>
+                                <div class="only-print text-xs mt-1 col-span-2">
+                                    Deflector: {deflectorSel.desc} x{deflectorCant} | Tornillos: PN {CATALOGO.tornillo.id} x{tornilloCant}
+                                </div>
+                            </div>
+                        </section>
+                    </main>
+
+                    {/* SIDEBAR DE PRECIOS - TÉCNICO Y RECTO */}
+                    <aside class="sidebar-sticky">
+                        <div class="price-panel">
+                            <h3>Resumen de Inversión (USD)</h3>
+                            <div class="price-rows-container">
+                                <div class="price-row"><span>Soportes VT:</span><span>${costoSoportes.toFixed(2)}</span></div>
+                                <div class="price-row"><span>Perfil Aluminio:</span><span>${costoRieles.toFixed(2)}</span></div>
+                                <div class="price-row"><span>Accesorios:</span><span>${(costoDeflectores + costoTornillos).toFixed(2)}</span></div>
+                                
+                                <div class="price-row total-feos">
+                                    <span>SUBTOTAL COSTO ETI</span>
+                                    <span>${totalFEOS.toFixed(2)}</span>
+                                </div>
+                                <div class="price-row mt-2" style={{opacity: 0.6}}>
+                                    <span>Distribuidor (/0.9)</span>
+                                    <span>${totalDist.toFixed(2)}</span>
+                                </div>
+                            </div>
+
+                            <div class="public-price-box">
+                                <label class="public-label">Precio Público Sugerido</label>
+                                <div class="public-amount">${totalPub.toFixed(2)}</div>
+                                <label class="public-currency">USD + IVA</label>
+                            </div>
+
+                            <button onClick={() => window.print()} class="print-btn no-print">
+                                DESCARGAR COTIZACIÓN PDF
+                            </button>
+                        </div>
+                        
+                        <div class="tech-notes only-print">
+                            <strong>Notas Técnicas:</strong> Esta cotización se basa en el Reglamento R73 de Protección Lateral. El cálculo de rieles está optimizado para minimizar el desperdicio comercial. Precios sujetos a cambio sin previo aviso.
+                        </div>
+                    </aside>
+                </div>
+            );
+        }
+
+        const root = ReactDOM.createRoot(document.getElementById('root'));
+        root.render(<App />);
+    </script>
+</body>
+</html>
